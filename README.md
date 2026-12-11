@@ -235,19 +235,13 @@ Concluo que ferramentas de segurança precisam ser utilizadas com conhecimento e
 
 O DVWA é uma aplicação web deliberadamente vulnerável para estudo de segurança de aplicações. Ele aparece aqui como material de referência indicado no desafio; o cenário prático documentado neste repositório utiliza o SSH da máquina Metasploitable.
 
-## 15. Estrutura dos arquivos
-
+## 15. Estrutura dos 
 ```text
-Projeto-medusa-DIO/
+
 ├── README.md
 ├── .gitignore
-├── config/
-│   └── laboratorio.conf.example
 ├── scripts/
 │   └── verificar-ssh.sh
-├── wordlist/
-│   └── senhas-lab.txt
 └── Slide-Brute-Force-Medusa-Kali.pptx
 ```
-
 O slide apresenta um resumo visual do objetivo, ambiente, fluxo do laboratório, comando demonstrativo e medidas de proteção.
