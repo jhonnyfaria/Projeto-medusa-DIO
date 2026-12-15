@@ -18,7 +18,7 @@ O objetivo é compreender o processo, interpretar as verificações e reconhecer
 - Conhecer a ferramenta Medusa e seu módulo SSH.
 - Preparar um laboratório com Kali Linux e Metasploitable 2.
 - Verificar endereço IP, conectividade e disponibilidade do SSH.
-- Utilizar uma wordlist pequena, composta por senhas fictícias.
+- Utilizar uma wordlist pequena, composta somente por senhas fictícias.
 - Observar como tentativas de autenticação podem ser identificadas e mitigadas.
 
 ## 3. Ferramentas e ambiente
@@ -29,8 +29,8 @@ O objetivo é compreender o processo, interpretar as verificações e reconhecer
 | Medusa | Ferramenta modular de auditoria de autenticação |
 | Metasploitable 2 | Máquina virtual vulnerável destinada a laboratório |
 | SSH | Serviço de autenticação remota utilizado no exercício |
-| Nmap | Ferramenta de descoberta e verificação de serviços; referência complementar |
-| Wordlist | Arquivo com candidatos de senha fictícios para o teste |
+| Nmap | Ferramenta de descoberta e verificação de serviços |
+| Wordlist | Arquivo local com candidatos fictícios de senha |
 
 ### Topologia prevista
 
@@ -126,15 +126,15 @@ Uma porta indicada como `open` pelo Nmap ou uma conexão bem-sucedida pelo `nc` 
 
 ## 7. Configuração do projeto
 
-O arquivo `config/laboratorio.conf.example` é um modelo de configuração preenchido com campos de exemplo. Para utilizá-lo, faça uma cópia com o nome `laboratorio.conf` dentro da mesma pasta:
+O arquivo `config/laboratorio.conf.example` é um modelo. Para utilizá-lo, faça uma cópia com o nome `laboratorio.conf` dentro da mesma pasta:
 
 ```bash
 cp config/laboratorio.conf.example config/laboratorio.conf
 ```
 
-Depois, edite a cópia e preencha o IP real da máquina de laboratório. O arquivo local `laboratorio.conf` está no `.gitignore` para evitar que configurações pessoais sejam publicadas.
+Edite a cópia e informe o IP real da máquina de laboratório. O arquivo local `laboratorio.conf` está no `.gitignore` e não deve ser publicado.
 
-Exemplo de preenchimento:
+Modelo de preenchimento:
 
 ```bash
 TARGET_IP="IP_REAL_DA_METASPLOITABLE"
@@ -144,25 +144,25 @@ WORDLIST_PATH="wordlist/senhas-lab.txt"
 NETWORK_MODE="Host-only"
 ```
 
-Não coloque senhas reais, tokens, chaves privadas ou credenciais pessoais nesse arquivo. O arquivo `laboratorio.conf` é ignorado pelo Git para evitar publicação acidental de configurações locais.
+Não coloque senhas reais, tokens, chaves privadas ou credenciais pessoais nesse arquivo.
 
-## 8. Wordlist utilizada
+## 8. Wordlist de laboratório
 
-O arquivo `wordlist/senhas-lab.txt` contém cinco candidatos fictícios, um por linha. A lista é pequena e foi criada exclusivamente para este exercício.
+O repositório contém `wordlist/README.md`, com orientações para criar localmente o arquivo `wordlist/senhas-lab.txt`. Esse arquivo não é versionado: está listado no `.gitignore` para evitar a publicação acidental de listas de credenciais.
 
-Para que o teste tenha um resultado conhecido, utilize uma conta de laboratório chamada `usuario_lab` e defina nela, de forma interativa, uma das senhas que constam na wordlist. Por exemplo, no Metasploitable, se tiver autorização administrativa:
+Crie nele apenas candidatos totalmente fictícios, destinados a uma conta descartável do laboratório. Não utilize senhas reais ou reutilizadas. Para que o exercício tenha um resultado conhecido, configure a conta de teste `usuario_lab` com uma senha fictícia que você mesmo incluiu no arquivo.
+
+Se a conta ainda não existir e você tiver autorização administrativa no Metasploitable, poderá criá-la com:
 
 ```bash
 sudo adduser usuario_lab
 ```
 
-Durante a criação, defina a senha de laboratório `LabMedusa2026!`. Se a conta já existir, não a recrie; use uma conta de teste própria e confirme que a senha escolhida está na wordlist.
-
-A wordlist não contém senhas pessoais e não deve ser reutilizada em sistemas reais.
+Defina a senha de teste de forma interativa. Se a conta já existir, não a recrie.
 
 ## 9. Execução controlada com Medusa
 
-Depois de confirmar o IP, a disponibilidade do SSH e a conta fictícia, execute no Kali:
+Somente depois de confirmar que o alvo é a sua máquina Metasploitable, que a rede está isolada, que o SSH está disponível e que a conta é descartável, execute no Kali:
 
 ```bash
 medusa -h IP_DA_METASPLOITABLE -u usuario_lab -P wordlist/senhas-lab.txt -M ssh -t 1 -f
@@ -176,7 +176,7 @@ Substitua `IP_DA_METASPLOITABLE` pelo endereço real da máquina Metasploitable.
 |---|---|
 | `-h` | Define um único host de laboratório |
 | `-u` | Define um único usuário de teste |
-| `-P` | Informa o arquivo de senhas, com uma senha por linha |
+| `-P` | Informa o arquivo local de senhas fictícias |
 | `-M ssh` | Seleciona o módulo SSH |
 | `-t 1` | Limita a execução a uma tarefa simultânea por host |
 | `-f` | Interrompe as tentativas no host após encontrar uma credencial válida |
@@ -233,15 +233,23 @@ Concluo que ferramentas de segurança precisam ser utilizadas com conhecimento e
 - **Medusa — documentação de uso:** https://jmk-foofus.github.io/medusa/medusa.html
 - **Nmap — manual oficial:** https://nmap.org/book/man.html
 
-O DVWA é uma aplicação web deliberadamente vulnerável para estudo de segurança de aplicações. Ele aparece aqui como material de referência indicado no desafio; o cenário prático documentado neste repositório utiliza o SSH da máquina Metasploitable.
+O DVWA é uma aplicação web deliberadamente vulnerável para estudo de segurança de aplicações. Ele aparece como material de referência indicado no desafio; o cenário prático documentado neste repositório utiliza o SSH da máquina Metasploitable.
 
-## 15. Estrutura dos 
+## 15. Estrutura do repositório
+
+A estrutura publicada no GitHub é:
+
 ```text
-
+Projeto-medusa-DIO/
 ├── README.md
 ├── .gitignore
+├── Slide-Brute-Force-Medusa-Kali.pptx
 ├── scripts/
 │   └── verificar-ssh.sh
-└── Slide-Brute-Force-Medusa-Kali.pptx
+├── config/
+│   └── laboratorio.conf.example
+└── wordlist/
+    └── README.md
 ```
-O slide apresenta um resumo visual do objetivo, ambiente, fluxo do laboratório, comando demonstrativo e medidas de proteção.
+
+O arquivo local `config/laboratorio.conf` e a wordlist `wordlist/senhas-lab.txt` são criados pelo usuário para o laboratório e permanecem fora do GitHub por segurança. O slide apresenta o resumo visual do objetivo, ambiente, fluxo do laboratório, comando demonstrativo e medidas de proteção.
