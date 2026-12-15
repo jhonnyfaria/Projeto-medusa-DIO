@@ -1,0 +1,5 @@
+# Configuração local: não publicar IPs ou ajustes específicos do laboratório.
+config/laboratorio.conf
+
+# Wordlist local com candidatos fictícios: manter fora do repositório.
+wordlist/senhas-lab.txt
