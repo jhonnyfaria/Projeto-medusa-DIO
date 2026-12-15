@@ -1,0 +1,7 @@
+# Copie este arquivo para laboratorio.conf e informe o IP real do seu laboratório.
+# Não adicione senhas, tokens ou chaves privadas.
+TARGET_IP="IP_DA_METASPLOITABLE"
+SSH_PORT="22"
+TEST_USER="usuario_lab"
+WORDLIST_PATH="wordlist/senhas-lab.txt"
+NETWORK_MODE="Host-only"
